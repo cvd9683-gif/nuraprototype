@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nura — Case Study Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --coral: #E4572E;
+    --orange: #F27A1A;
+    --yellow: #F2B705;
+    --navy: #1F2A44;
+    --brown: #4A2C2A;
+    --cream: #F7F3EF;
+    --beige: #EDE6DF;
+    --gray: #A8A29E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #d4ccc1;
+    color: var(--brown);
+    -webkit-font-smoothing: antialiased;
+  }
+  .display { font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: -0.01em; }
+
+  .slide {
+    width: 1280px; height: 720px;
+    background: var(--cream);
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .inner {
+    width: 100%; height: 100%;
+    padding: 56px 72px;
+    display: flex; flex-direction: column;
+    position: relative; z-index: 2;
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.3; mix-blend-mode: multiply; z-index: 1;
+  }
+  .num, .foot {
+    position: absolute; bottom: 28px;
+    font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gray); font-weight: 500; z-index: 3;
+  }
+  .num { right: 40px; }
+  .foot { left: 40px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--coral); margin-bottom: 16px; font-weight: 600;
+  }
+  h1.title {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: 108px; line-height: 0.95; letter-spacing: -0.035em;
+    color: var(--cream);
+  }
+  h1.title em { font-weight: 400; font-style: italic; }
+  h2.head {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 52px; line-height: 1.05; letter-spacing: -0.025em;
+    color: var(--brown); margin-bottom: 14px;
+  }
+  h2.head em { font-weight: 400; font-style: italic; }
+  .sub {
+    font-size: 17px; color: #6b5e50; line-height: 1.55;
+    max-width: 780px; font-weight: 400;
+  }
+
+  /* ========== TITLE ========== */
+  .slide-title { background: linear-gradient(150deg, #E4572E 0%, #F27A1A 50%, #F2B705 100%); }
+  .slide-title .inner { color: var(--cream); }
+  .slide-title .eyebrow { color: rgba(247,243,239,0.85); }
+  .petal { position: absolute; pointer-events: none; z-index: 1; }
+  .wordmark {
+    display: flex; align-items: center; gap: 16px;
+    font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700;
+    color: var(--cream); letter-spacing: 0.06em;
+  }
+  .meta {
+    display: flex; gap: 56px; font-size: 13px;
+    color: rgba(247,243,239,0.78); margin-top: 28px;
+  }
+  .meta b { display: block; color: var(--cream); font-weight: 600; margin-bottom: 4px; }
+  .orchid { width: 50px; height: 50px; }
+
+  /* ========== OVERVIEW ========== */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 32px; }
+  .bullet {
+    padding: 16px 0; border-top: 1px solid var(--beige);
+    display: grid; grid-template-columns: 80px 1fr; gap: 18px; align-items: start;
+  }
+  .bullet:last-child { border-bottom: 1px solid var(--beige); }
+  .bullet .k {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 14px; color: var(--coral); padding-top: 2px;
+  }
+  .bullet h4 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 17px; color: var(--navy); margin-bottom: 3px;
+  }
+  .bullet p { font-size: 13px; color: #6b5e50; line-height: 1.5; }
+
+  /* ========== INPUT DATA ========== */
+  .input-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;
+    flex: 1; min-height: 0;
+  }
+  .input-card {
+    background: #fffbf5; border: 1px solid var(--beige);
+    border-radius: 18px; padding: 20px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .input-card .lbl {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--coral); font-weight: 600; margin-bottom: 8px;
+  }
+  .input-card h4 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 19px; color: var(--navy); margin-bottom: 6px;
+  }
+  .input-card p { font-size: 12.5px; color: #6b5e50; line-height: 1.5; }
+  .input-card .img {
+    flex: 1; border-radius: 12px; overflow: hidden;
+    margin-top: 12px; background: var(--beige); min-height: 180px;
+  }
+  .input-card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ========== COMPARISON SLIDES ========== */
+  .compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px;
+    flex: 1; min-height: 0;
+  }
+  .side {
+    display: flex; flex-direction: column;
+  }
+  .side .stamp {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 12px;
+  }
+  .stamp.initial { color: var(--gray); }
+  .stamp.initial .dot { width: 8px; height: 8px; border: 1.5px solid var(--gray); border-radius: 50%; }
+  .stamp.refined { color: var(--coral); }
+  .stamp.refined .dot { width: 8px; height: 8px; background: var(--coral); border-radius: 50%; }
+  .side h4 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 20px; color: var(--navy); margin-bottom: 6px;
+  }
+  .side p.desc { font-size: 13px; color: #6b5e50; line-height: 1.5; margin-bottom: 12px; }
+
+  .shot {
+    flex: 1; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(135deg, #F7D5B2, #F2B705);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; min-height: 0;
+    position: relative;
+  }
+  .shot.sketch {
+    background: linear-gradient(135deg, #3a1f4d, #6a2f7a);
+    padding: 0;
+  }
+  .shot img {
+    max-width: 100%; max-height: 100%;
+    object-fit: contain; display: block;
+    border-radius: 6px;
+  }
+  .shot.sketch img { border-radius: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .shot-tall img { height: 100%; width: auto; max-width: none; }
+
+  /* ========== WHAT CHANGED ========== */
+  .changed {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; margin-top: 22px;
+    flex: 1; min-height: 0;
+  }
+  .bd h5 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 13px; color: var(--coral); margin-bottom: 12px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .bd ul { list-style: none; }
+  .bd li {
+    padding: 12px 0; border-bottom: 1px solid var(--beige);
+    font-size: 13.5px; line-height: 1.55; color: var(--navy);
+    display: grid; grid-template-columns: 18px 1fr; gap: 10px;
+  }
+  .bd li:last-child { border-bottom: none; }
+  .bd li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--coral); margin-top: 8px;
+  }
+  .bd li b { font-family: 'Fraunces', serif; font-weight: 700; color: var(--navy); }
+
+  .ww-stack { display: flex; flex-direction: column; gap: 14px; }
+  .ww-card {
+    background: #fffbf5; border: 1px solid var(--beige);
+    border-radius: 14px; padding: 18px;
+  }
+  .ww-card.right { border-left: 4px solid #58A867; }
+  .ww-card.wrong { border-left: 4px solid var(--coral); }
+  .ww-card h5 {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 12px;
+    margin-bottom: 8px; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .ww-card.right h5 { color: #3F7A4D; }
+  .ww-card.wrong h5 { color: var(--coral); }
+  .ww-card p { font-size: 12.5px; color: var(--navy); line-height: 1.5; }
+
+  /* ========== FINAL SCREENS GRID ========== */
+  .screens-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px;
+    flex: 1; min-height: 0;
+  }
+  .scr-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    min-height: 0;
+  }
+  .scr-cell .frame {
+    flex: 1; width: 100%; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, #F7D5B2, #F2B705);
+    padding: 14px; display: flex; align-items: center; justify-content: center;
+    min-height: 0;
+  }
+  .scr-cell .frame img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    border-radius: 4px;
+  }
+  .scr-cell .cap {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 13px;
+    color: var(--navy); letter-spacing: -0.005em;
+  }
+  .scr-cell .desc {
+    font-size: 10.5px; color: #6b5e50; text-align: center; line-height: 1.4;
+  }
+
+  /* ========== INSIGHTS ========== */
+  .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; flex: 1; }
+  .insight-card {
+    background: #fffbf5; border: 1px solid var(--beige);
+    border-radius: 18px; padding: 26px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .insight-card.a { border-left: 4px solid #58A867; }
+  .insight-card.b { border-left: 4px solid var(--coral); }
+  .insight-card.c { border-left: 4px solid var(--yellow); }
+  .insight-card .n {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 14px; color: var(--coral);
+  }
+  .insight-card h4 {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px;
+    color: var(--navy); letter-spacing: -0.015em;
+  }
+  .insight-card p { font-size: 13.5px; color: #6b5e50; line-height: 1.6; }
+
+  /* ========== ETHICS ========== */
+  .ethics-body {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: 22px; line-height: 1.55; letter-spacing: -0.005em;
+    max-width: 920px; color: var(--navy); margin-top: 16px;
+  }
+  .ethics-body em { font-style: italic; color: var(--coral); }
+
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; }
+    body { margin: 0; }
+    .slide {
+      margin: 0; box-shadow: none;
+      page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; }
+    .print-hint { display: none !important; }
+  }
+
+  .print-hint {
+    position: fixed; top: 12px; right: 12px;
+    background: var(--navy); color: var(--cream);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 100px;
+    font-weight: 600; z-index: 100;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-hint">Cmd + P → Save as PDF · Landscape · Margins: None</div>
+
+<svg style="position:absolute; width:0; height:0;">
+  <defs>
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix values="0 0 0 0 0.29  0 0 0 0 0.17  0 0 0 0 0.16  0 0 0 0.35 0" />
+    </filter>
+  </defs>
+</svg>
+
+<!-- ============ 1 · TITLE ============ -->
+<div class="slide slide-title">
+  <svg class="petal" style="top:-10%; right:-12%; width:55%; opacity:0.14;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#4A2C2A" transform="rotate(22 100 170)"/></svg>
+  <svg class="petal" style="top:-6%; right:8%; width:38%; opacity:0.10;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#4A2C2A" transform="rotate(-12 100 170)"/></svg>
+  <svg class="petal" style="bottom:-12%; left:-14%; width:46%; opacity:0.10;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#4A2C2A" transform="rotate(-40 100 170)"/></svg>
+  <svg class="petal" style="bottom:8%; left:22%; width:22%; opacity:0.15;" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#F2B705"/></svg>
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+
+  <div class="inner" style="justify-content:space-between;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div class="wordmark">
+        <svg class="orchid" viewBox="0 0 54 54">
+          <g fill="#F7F3EF">
+            <ellipse cx="27" cy="18" rx="9" ry="13"/>
+            <ellipse cx="15" cy="28" rx="9" ry="13" transform="rotate(-40 15 28)"/>
+            <ellipse cx="39" cy="28" rx="9" ry="13" transform="rotate(40 39 28)"/>
+            <ellipse cx="27" cy="38" rx="8" ry="10"/>
+            <circle cx="27" cy="27" r="4" fill="#F2B705"/>
+          </g>
+        </svg>
+        <span>nura</span>
+      </div>
+      <div class="eyebrow">Design Assignment · AI &amp; UX · 2026</div>
+    </div>
+
+    <div>
+      <h1 class="title">Custom UI Components<br/><em>with AI.</em></h1>
+      <p style="font-family:'Fraunces',serif; font-size:22px; color:rgba(247,243,239,0.88); margin-top:22px; max-width:760px; line-height:1.45;">
+        From wireframe to working prototype — a case study on building <em style="font-style:italic;">Nura</em>, a warm, editorial health companion, with AI in the loop.
+      </p>
+      <div class="meta">
+        <span><b>Designer</b>Cathy Doss</span>
+        <span><b>Tools</b>Claude Code · Figma AI</span>
+        <span><b>Product</b>Nura · Women's Health</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot" style="color:rgba(247,243,239,0.65);">Nura · Case Study</div>
+  <div class="num" style="color:rgba(247,243,239,0.65);">01 / 10</div>
+</div>
+
+<!-- ============ 2 · OVERVIEW ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">02 · Project Overview</div>
+    <h2 class="head">What this project <em>is.</em></h2>
+    <p class="sub">I took a hand-drawn dashboard sketch and a brand guidelines tile, then used AI to build them into a working prototype for Nura — a women's health companion. This deck walks through the sketch, the refinement, and the seven screens that ended up in the shipping build.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="bullet"><div class="k">Input</div><div><h4>Hand sketch + brand tile</h4><p>Dashboard 2.0 wireframe; Nura brand palette &amp; type rules.</p></div></div>
+        <div class="bullet"><div class="k">Tools</div><div><h4>Claude Code · Figma AI</h4><p>Code-level generation paired with design-surface iteration.</p></div></div>
+        <div class="bullet"><div class="k">Stack</div><div><h4>React · Vite · Tailwind</h4><p>Prototype built as a live web app, screenshotted for this deck.</p></div></div>
+      </div>
+      <div>
+        <div class="bullet"><div class="k">Goal</div><div><h4>Translate intent into UI</h4><p>See how faithfully AI holds a specific brand through iteration.</p></div></div>
+        <div class="bullet"><div class="k">Process</div><div><h4>Sketch → prompt → refine</h4><p>Two cycles per screen set, critiqued against the brand tile.</p></div></div>
+        <div class="bullet"><div class="k">Outcome</div><div><h4>Seven shipping screens</h4><p>Welcome, Home, Quick Log, Detailed, Insights, Pre-Appointment, Share.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">02 / 10</div>
+</div>
+
+<!-- ============ 3 · INPUT DATA ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">03 · Input Data</div>
+    <h2 class="head">What I gave <em>the AI.</em></h2>
+    <p class="sub">Two grounding artifacts — a hand sketch of the Nura dashboard and the full brand guidelines tile.</p>
+
+    <div class="input-grid">
+      <div class="input-card">
+        <div class="lbl">Artifact 01</div>
+        <h4>Hand sketch — Dashboard 2.0</h4>
+        <p>Orchid mascot at top, the "you've logged cramps…" insight card, a focus checklist, a reminders block, and a four-tab bottom nav. Margin notes called for an orchid that <i>"blooms and moves up"</i> and action items that drive reminders.</p>
+        <div class="img"><img src="./assets/sketch.jpg" alt="Nura Dashboard 2.0 hand sketch"/></div>
+      </div>
+      <div class="input-card">
+        <div class="lbl">Artifact 02</div>
+        <h4>Brand guidelines — Nura</h4>
+        <p>Warm primaries (Burnt Coral, Warm Orange, Golden Yellow), navy + brown secondaries, cream neutrals. Display in a Canela-style serif, UI in Inter. 12–20px radius, risograph grain, soft organic shapes, orchid motif.</p>
+        <div class="img"><img src="./assets/brand-guide.png" alt="Nura brand guidelines"/></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">03 / 10</div>
+</div>
+
+<!-- ============ 4 · SET 1 — INITIAL vs REFINED ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">04 · Screen Set 01 — Dashboard</div>
+    <h2 class="head">From sketch to <em>Home.</em></h2>
+    <p class="sub">The Dashboard 2.0 wireframe, rendered as the refined Home screen in the shipping prototype.</p>
+
+    <div class="compare">
+      <div class="side">
+        <div class="stamp initial"><span class="dot"></span>Initial · Hand Wireframe</div>
+        <h4>Dashboard 2.0 sketch</h4>
+        <p class="desc">Orchid, insight card, focus checklist, reminders, bottom nav — drawn in one page.</p>
+        <div class="shot sketch"><img src="./assets/sketch.jpg" alt="Dashboard 2.0 sketch"/></div>
+      </div>
+      <div class="side">
+        <div class="stamp refined"><span class="dot"></span>Refined · Prototype</div>
+        <h4>Home screen</h4>
+        <p class="desc">Every element from the sketch, re-rendered in the Nura brand. Coral primary, warm gradient arch, orchid mascot centered.</p>
+        <div class="shot shot-tall"><img src="./assets/screens/home.png" alt="Home screen — prototype"/></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">04 / 10</div>
+</div>
+
+<!-- ============ 5 · SET 1 — WHAT CHANGED ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">05 · Screen Set 01 — What Changed</div>
+    <h2 class="head">From paper to <em>pixels.</em></h2>
+    <p class="sub">Four decisions turned the sketch into a screen that feels like Nura.</p>
+
+    <div class="changed">
+      <div class="bd">
+        <h5>Changes &amp; reasoning</h5>
+        <ul>
+          <li><b>Orchid → animated mascot in a warm arch.</b><br/>Honored the sketch's margin note ("blooms and moves up"). Arch is coral → orange → yellow, pulled from the brand primaries.</li>
+          <li><b>"Log cramps" box → "Nura noticed" insight card.</b><br/>Kept the exact copy and CTA from the sketch. Swapped the flat box for a beige card with a coral rail — feels like a companion voice, not an alert.</li>
+          <li><b>Focus checklist → interactive rows.</b><br/>Sketch showed two checkboxes; prototype adds strikethrough on complete, coral fill on active, to reinforce progress.</li>
+          <li><b>Reminders → dark navy card.</b><br/>Used the brand's secondary navy with yellow eyebrow — gives the reminders their own visual register so they don't compete with the insight card above.</li>
+        </ul>
+      </div>
+      <div class="ww-stack">
+        <div class="ww-card right">
+          <h5>What AI did well</h5>
+          <p>Translated the sketch's layout faithfully — orchid, insight, focus, reminders, nav all in order. Accessibility, semantics, and state coverage were correct on first pass.</p>
+        </div>
+        <div class="ww-card wrong">
+          <h5>What needed me</h5>
+          <p>Tone. First pass defaulted to generic SaaS notification patterns. Pulling the warmth out of the brand tile — coral rail, serif eyebrow, companion copy — required explicit direction each time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">05 / 10</div>
+</div>
+
+<!-- ============ 6 · SET 2 — INITIAL vs REFINED ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">06 · Screen Set 02 — Logging Flow</div>
+    <h2 class="head">From a button to <em>a flow.</em></h2>
+    <p class="sub">The sketch had a single <span style="background:var(--beige); padding:1px 6px; border-radius:3px; font-family:'Fraunces',serif; font-style:italic;">log</span> button. The refined version expands it into a full Quick Log screen — mood, energy, symptoms, notes.</p>
+
+    <div class="compare">
+      <div class="side">
+        <div class="stamp initial"><span class="dot"></span>Initial · From Wireframe</div>
+        <h4>"Log" button only</h4>
+        <p class="desc">In the sketch, logging was one button inside the insight card. Everything downstream was yet to be designed.</p>
+        <div class="shot sketch"><img src="./assets/sketch.jpg" alt="Dashboard sketch — log button"/></div>
+      </div>
+      <div class="side">
+        <div class="stamp refined"><span class="dot"></span>Refined · Prototype</div>
+        <h4>Quick Log screen</h4>
+        <p class="desc">Mood selector, energy slider, symptom pills, freeform notes — all in Nura's tokens, with a gradient CTA at the bottom.</p>
+        <div class="shot shot-tall"><img src="./assets/screens/quick-log.png" alt="Quick Log screen — prototype"/></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">06 / 10</div>
+</div>
+
+<!-- ============ 7 · SET 2 — WHAT CHANGED ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">07 · Screen Set 02 — What Changed</div>
+    <h2 class="head">Designing the <em>unwritten screens.</em></h2>
+    <p class="sub">The sketch stopped at a button. The Quick Log screen had to be built from the brand rules alone.</p>
+
+    <div class="changed">
+      <div class="bd">
+        <h5>Changes &amp; reasoning</h5>
+        <ul>
+          <li><b>One button → four input types.</b><br/>Mood (chips), energy (slider), symptoms (pills), notes (freeform). Each maps to a distinct kind of data without feeling like a form.</li>
+          <li><b>Coral as active-state token.</b><br/>Mood chip, slider fill, symptom pill — one color does all three, keeping the screen coherent.</li>
+          <li><b>Gradient CTA at bottom.</b><br/>"Log it ✦" uses the coral-to-orange gradient from the Welcome screen, making the hero action feel tied to the brand's warmth.</li>
+          <li><b>Confirmation moment.</b><br/>After logging, a full-screen "Logged ✦" state holds for 1.4s — a small, intentional beat that rewards the user without interrupting flow.</li>
+        </ul>
+      </div>
+      <div class="ww-stack">
+        <div class="ww-card right">
+          <h5>What AI did well</h5>
+          <p>Proposed the four-input structure quickly, with correct input types and accessible labels. Handled the interactive states (slider, pill toggle, textarea) without hand-holding.</p>
+        </div>
+        <div class="ww-card wrong">
+          <h5>What needed me</h5>
+          <p>Emotional pacing. AI wanted to skip the "Logged ✦" moment and route back immediately. The small pause — and the star — is the kind of detail that only a designer grounded in the voice would add.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">07 / 10</div>
+</div>
+
+<!-- ============ 8 · FINAL SCREENS ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">08 · Final Screens</div>
+    <h2 class="head">The shipping <em>prototype.</em></h2>
+    <p class="sub">Seven screens, all built from the same brand tokens and navigation system.</p>
+
+    <div class="screens-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/welcome.png" alt="Welcome"/></div><div class="cap">Welcome</div><p class="desc">Brand gradient &amp; orchid mark.</p></div>
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/home.png" alt="Home"/></div><div class="cap">Home</div><p class="desc">Dashboard from the sketch.</p></div>
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/quick-log.png" alt="Quick Log"/></div><div class="cap">Quick Log</div><p class="desc">Daily tracking flow.</p></div>
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/detailed.png" alt="Detailed"/></div><div class="cap">Detailed</div><p class="desc">Deeper symptom entry.</p></div>
+    </div>
+    <div class="screens-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 16px; max-width: 74%;">
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/insights.png" alt="Insights"/></div><div class="cap">Insights</div><p class="desc">Patterns over time.</p></div>
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/appointment.png" alt="Pre-Appointment"/></div><div class="cap">Pre-Appointment</div><p class="desc">Doctor prep summary.</p></div>
+      <div class="scr-cell"><div class="frame"><img src="./assets/screens/share.png" alt="Share"/></div><div class="cap">Share</div><p class="desc">Send summary to provider.</p></div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">08 / 10</div>
+</div>
+
+<!-- ============ 9 · INSIGHTS ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <div class="inner">
+    <div class="eyebrow">09 · Iteration Insights</div>
+    <h2 class="head">Working with AI, <em>honestly.</em></h2>
+    <p class="sub">Three observations that held up across both screen sets.</p>
+
+    <div class="insights">
+      <div class="insight-card a">
+        <div class="n">i.</div>
+        <h4>What AI did well</h4>
+        <p>Fast, complete scaffolding. Layout translation, state coverage, accessible markup, and responsive behavior landed on the first pass. Coverage is AI's strength — it rarely forgets a variant.</p>
+      </div>
+      <div class="insight-card b">
+        <div class="n">ii.</div>
+        <h4>Where AI struggled</h4>
+        <p>Brand specificity. Even with a full tile, first passes defaulted to generic SaaS patterns — cool blues, hard shadows, bell icons. Warmth and restraint had to be asked for explicitly, repeatedly.</p>
+      </div>
+      <div class="insight-card c">
+        <div class="n">iii.</div>
+        <h4>What needed human judgment</h4>
+        <p>Tone. Every decision that made Nura <i>feel</i> like Nura — the coral rail, the "Nura noticed" eyebrow, the 1.4s celebration beat — came from reading the brand tile as a designer, not a spec.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">09 / 10</div>
+</div>
+
+<!-- ============ 10 · ETHICS ============ -->
+<div class="slide">
+  <svg class="grain" preserveAspectRatio="none"><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
+  <svg class="petal" style="position:absolute; top:-8%; right:-10%; width:36%; opacity:0.14;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#E4572E" transform="rotate(22 100 170)"/></svg>
+  <svg class="petal" style="position:absolute; bottom:-14%; left:-10%; width:30%; opacity:0.10;" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#F2B705"/></svg>
+  <div class="inner">
+    <div class="eyebrow">10 · Ethics &amp; Privacy</div>
+    <h2 class="head">A short <em>reflection.</em></h2>
+
+    <p class="ethics-body">Building a health product with AI raises a distinct set of risks: menstrual data, symptom logs, and appointment notes are among the most sensitive inputs a user can share, and AI tools can absorb them into training sets or resurface them in other users' outputs if handled carelessly. For this project I kept every input to my <em>own</em> original work — my sketches, my brand tile, mock data only — and uploaded nothing identifying about real end users. I treated each AI output as a draft that required my judgment before it entered the prototype, and logged which prompts produced which artifacts so every component traces back to a known input. Designers building with AI in health contexts should assume any data may persist somewhere, strip personal details before prompting, disclose AI involvement clearly to users, and never outsource the final call on sensitive copy or medical language to the model. The most responsible use of AI in design is the one that keeps the <em>designer</em> — not the model — accountable for what ships.</p>
+  </div>
+  <div class="foot">Nura · Case Study</div>
+  <div class="num">10 / 10</div>
+</div>
+
+</body>
+</html>
