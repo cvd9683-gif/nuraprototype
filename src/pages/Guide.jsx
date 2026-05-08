@@ -1,17 +1,41 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import PhoneFrame from '../components/PhoneFrame'
 import NuraOrchid from '../components/NuraOrchid'
 import { GrainTexture } from '../components/OrganicShapes'
+import PresentationFrame from '../components/PresentationFrame'
 import Welcome from '../components/screens/Welcome'
 import Home from '../components/screens/Home'
 import QuickLog from '../components/screens/QuickLog'
 import DetailedTracking from '../components/screens/DetailedTracking'
+import SymptomHistory from '../components/screens/SymptomHistory'
 import Insights from '../components/screens/Insights'
+import Chat from '../components/screens/Chat'
 import PreAppointment from '../components/screens/PreAppointment'
-import Share from '../components/screens/Share'
+import PostVisit from '../components/screens/PostVisit'
 
-const noop = () => {}
+const PROTO_SCREENS = {
+  welcome: Welcome,
+  home: Home,
+  'quick-log': QuickLog,
+  detailed: DetailedTracking,
+  'symptom-history': SymptomHistory,
+  insights: Insights,
+  chat: Chat,
+  appointment: PreAppointment,
+  'post-visit': PostVisit,
+}
+
+const PROTO_LABELS = {
+  welcome:           'Welcome',
+  home:              'Home',
+  'quick-log':       'Quick Log',
+  detailed:          'Tracking',
+  'symptom-history': 'History',
+  insights:          'Insights',
+  chat:              'Chat',
+  appointment:       'Pre-Visit',
+  'post-visit':      'Post-Visit',
+}
 
 const COLORS = [
   { name: 'Burnt Coral', hex: '#E4572E', label: 'Primary CTA, accents, notifications' },
@@ -28,79 +52,46 @@ const screens = [
   {
     id: 'welcome',
     title: 'Welcome',
-    Screen: Welcome,
-    description: "The first thing a user sees — warm, expressive, and immediately non-clinical. A rich gradient, organic petal shapes borrowed from the visual reference, and an animated orchid mascot introduce Nura's personality.",
-    features: ['Animated orchid blooms on load', 'Grain texture for risograph depth', 'Editorial serif headline', 'Single clear CTA — low friction entry'],
+    image: 'welcome',
+    description: "The first thing a user sees — warm, expressive, and immediately non-clinical. A rich gradient, organic petal shapes, and an animated orchid mascot introduce Nura's personality.",
   },
   {
     id: 'home',
     title: 'Home / Dashboard',
-    Screen: Home,
-    description: 'Follows the Dashboard 2.0 sketch exactly: orchid header with gradient arch, AI insight card with a direct log nudge, Focus checklist, Reminders in a dark card, and recent log history.',
-    features: ['Personalized greeting + cycle phase badge', 'AI-generated nudge from logged patterns', 'Focus action items with checkbox state', 'Dark Reminders card for contrast rhythm', 'Upcoming appointment CTA in golden yellow'],
+    image: 'home',
+    description: 'Orchid header with gradient arch, AI insight card with a direct log nudge, Focus checklist, Reminders in a dark card, and recent log history.',
   },
   {
     id: 'quick-log',
     title: 'Quick Log',
-    Screen: QuickLog,
-    description: 'Low-friction daily check-in. Emoji mood selector, energy slider, symptom pill toggles, and a free-text notes field. One tap logs everything. A link offers deeper tracking.',
-    features: ['5-state emoji mood selector', 'Energy slider with live value', 'Pill-toggle symptom checklist', 'Success animation on log submission', '"Add more detail" to Detailed Tracking'],
+    image: 'quick-log',
+    description: 'Low-friction daily check-in: emoji mood selector, energy slider, symptom pill toggles, and a free-text notes field. One tap logs everything.',
   },
   {
     id: 'detailed',
     title: 'Detailed Tracking',
-    Screen: DetailedTracking,
-    description: 'Four-tab structured logging: Cycle calendar with flow intensity, Symptoms (physical and emotional), Sleep with quality rating, and Mood. For users who want deeper control.',
-    features: ['Monthly calendar with flow + symptom markers', 'Flow intensity selector', 'Categorized symptom pills (physical/emotional)', 'Sleep hours slider + quality emoji rating'],
+    image: 'detailed',
+    description: 'Four-tab structured logging: Cycle calendar with flow intensity, Symptoms (physical and emotional), Sleep with quality rating, and Mood.',
   },
   {
     id: 'insights',
     title: 'Insights & Trends',
-    Screen: Insights,
-    description: 'A calm, readable summary of patterns. AI insight cards use the brand gradient for impact. A custom SVG energy chart and symptom frequency bars make data feel warm and personal.',
-    features: ['AI insight cards with narrative language', 'Custom SVG line chart — no libraries', 'Symptom frequency horizontal bars', 'Cycle stats in dark chocolate card'],
+    image: 'insights',
+    description: 'A calm, readable summary of patterns. AI insight cards, a custom SVG energy chart, and symptom frequency bars make data feel warm and personal.',
   },
   {
     id: 'appointment',
     title: 'Pre-Appointment Summary',
-    Screen: PreAppointment,
-    description: "AI-composed summary in plain language to bring to a doctor visit. Three sections: What's been happening, Patterns noticed, and Questions worth asking — with an interactive checklist.",
-    features: ['Doctor visit prep header with appointment details', 'AI narrative overview card', 'Pattern bullets with directional arrows', 'Interactive question checklist with strikethrough', 'Disclaimer that summary is AI, not clinical'],
+    image: 'appointment',
+    description: "AI-composed summary in plain language to bring to a doctor visit. What's been happening, patterns noticed, and questions worth asking.",
   },
   {
     id: 'share',
     title: 'Share / Export',
-    Screen: Share,
-    description: "Four export paths (link, PDF, email, patient portal) with immediate feedback. A preview card shows the doctor exactly what they'll receive. Privacy message anchors trust.",
-    features: ['Doctor recipient selector', 'Live preview of the shared summary card', '4 share methods with confirmation state', 'Privacy + data control assurance note'],
+    image: 'share',
+    description: "Four export paths (link, PDF, email, patient portal) with immediate feedback. A preview card shows the doctor exactly what they'll receive.",
   },
 ]
-
-const SCALE = 0.44
-const PHONE_W = 375
-const PHONE_H = 812 + 62 // includes status bar + home indicator chrome
-
-function ScreenPreview({ Screen }) {
-  return (
-    <div
-      style={{ width: PHONE_W * SCALE, height: PHONE_H * SCALE, flexShrink: 0, overflow: 'hidden', borderRadius: 44 * SCALE }}
-    >
-      <div
-        style={{
-          width: PHONE_W,
-          height: PHONE_H,
-          transform: `scale(${SCALE})`,
-          transformOrigin: 'top left',
-          pointerEvents: 'none',
-        }}
-      >
-        <PhoneFrame>
-          <Screen onNavigate={noop} />
-        </PhoneFrame>
-      </div>
-    </div>
-  )
-}
 
 function FlowStep({ step, label, sub, last }) {
   return (
@@ -123,10 +114,13 @@ function FlowStep({ step, label, sub, last }) {
 }
 
 export default function Guide() {
+  const [currentScreen, setCurrentScreen] = useState('welcome')
+  const ActiveScreen = PROTO_SCREENS[currentScreen]
+
   return (
     <div className="min-h-screen" style={{ background: '#F7F3EF' }}>
 
-      {/* ── HERO ── */}
+      {/* ── HERO (text + CTA only) ── */}
       <div className="relative overflow-hidden" style={{ background: 'linear-gradient(150deg, #E4572E 0%, #F27A1A 55%, #F2B705 100%)' }}>
         <GrainTexture />
 
@@ -148,35 +142,74 @@ export default function Guide() {
           </svg>
         ))}
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 lg:py-28">
-          <div className="flex items-center gap-4 mb-6">
-            <NuraOrchid size={52} animate />
-            <span className="font-display text-2xl font-bold tracking-wider" style={{ color: 'rgba(247,243,239,0.9)' }}>nura</span>
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20 lg:py-28 text-center">
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <NuraOrchid size={44} animate />
+            <span className="font-display text-xl font-bold tracking-wider" style={{ color: 'rgba(247,243,239,0.9)' }}>nura</span>
           </div>
-          <h1 className="font-display leading-none mb-4" style={{ fontSize: 'clamp(48px, 8vw, 96px)', fontWeight: 900, color: '#F7F3EF', lineHeight: 0.95 }}>
-            AI-Powered<br />Women's Health<br />Companion
+          <h1
+            className="font-display mb-6"
+            style={{ fontSize: 'clamp(44px, 6.5vw, 92px)', fontWeight: 900, color: '#F7F3EF', lineHeight: 0.95, letterSpacing: '-0.025em' }}
+          >
+            AI-Powered Women's<br />Health Companion
           </h1>
-          <p className="max-w-xl mt-6 text-lg leading-relaxed" style={{ color: 'rgba(247,243,239,0.78)' }}>
-            Track symptoms, mood, and cycle health. Identify patterns. Prepare for doctor visits. Understand your body in a calm, non-clinical way.
+          <p
+            className="mx-auto text-base md:text-lg leading-relaxed mb-10 max-w-xl"
+            style={{ color: 'rgba(247,243,239,0.82)' }}
+          >
+            Track symptoms, surface patterns, and prepare for doctor visits — in a calm, non-clinical companion app.
           </p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <Link
-              to="/prototype"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold transition-transform hover:scale-105"
-              style={{ background: '#F7F3EF', color: '#E4572E', boxShadow: '0 8px 24px rgba(31,42,68,0.2)' }}
-            >
-              Try the prototype →
-            </Link>
-            <a
-              href="#screens"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold"
-              style={{ background: 'rgba(247,243,239,0.15)', color: '#F7F3EF', border: '1.5px solid rgba(247,243,239,0.3)' }}
-            >
-              View screens ↓
-            </a>
-          </div>
+          <a href="#prototype" className="mp-cta">
+            Try the Prototype →
+          </a>
         </div>
       </div>
+
+      {/* ── CLICKABLE PROTOTYPE ── */}
+      <section id="prototype" style={{ background: '#EDE6DF' }}>
+        <div className="max-w-5xl mx-auto px-6 py-20 lg:py-24">
+          <div className="text-center mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#E4572E' }}>
+              Clickable Prototype
+            </span>
+            <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 mb-3" style={{ color: '#1F2A44' }}>
+              Try every screen.
+            </h2>
+            <p className="text-base mx-auto" style={{ color: '#A8A29E', maxWidth: 440 }}>
+              Tap through the live prototype — buttons, transitions, and navigation all work.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center gap-8">
+            <PresentationFrame label={PROTO_LABELS[currentScreen]}>
+              <ActiveScreen
+                key={currentScreen}
+                onNavigate={setCurrentScreen}
+                currentScreen={currentScreen}
+              />
+            </PresentationFrame>
+
+            <div className="flex flex-wrap gap-2 justify-center" style={{ maxWidth: 560 }}>
+              {Object.keys(PROTO_SCREENS).map((key) => {
+                const active = currentScreen === key
+                return (
+                  <button
+                    key={key}
+                    onClick={() => setCurrentScreen(key)}
+                    className="text-xs font-semibold px-3 py-1.5 rounded-full transition-colors"
+                    style={{
+                      background: active ? '#E4572E' : 'rgba(31,42,68,0.06)',
+                      color: active ? '#F7F3EF' : '#1F2A44',
+                    }}
+                  >
+                    {PROTO_LABELS[key]}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ── DESIGN SYSTEM ── */}
       <div className="max-w-5xl mx-auto px-6 py-20">
@@ -300,81 +333,21 @@ export default function Guide() {
       </div>
 
       {/* ── SCREENS ── */}
-      <div id="screens" className="max-w-5xl mx-auto px-6 py-20">
+      <div id="screens" className="max-w-6xl mx-auto px-6 py-20">
         <div className="mb-4">
           <span className="text-xs font-bold uppercase tracking-widest" style={{ color: '#E4572E' }}>The Screens</span>
         </div>
-        <h2 className="font-display text-4xl font-bold mb-16" style={{ color: '#1F2A44' }}>
+        <h2 className="font-display text-4xl font-bold mb-12" style={{ color: '#1F2A44' }}>
           Seven screens. One coherent flow.
         </h2>
 
-        <div className="space-y-24">
-          {screens.map((s, i) => (
-            <div
+        <div className="wireframe-grid">
+          {screens.map((s) => (
+            <img
               key={s.id}
-              className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-start`}
-            >
-              {/* Phone preview */}
-              <div className="flex-shrink-0 flex justify-center lg:justify-start">
-                <div
-                  style={{
-                    borderRadius: 44 * SCALE + 6,
-                    padding: 4,
-                    background: 'linear-gradient(135deg, #E4572E22, #F2B70522)',
-                    boxShadow: '0 24px 60px rgba(31,42,68,0.18)',
-                  }}
-                >
-                  <ScreenPreview Screen={s.Screen} />
-                </div>
-              </div>
-
-              {/* Description */}
-              <div className="flex-1 pt-2">
-                <div className="flex items-center gap-3 mb-3">
-                  <span
-                    className="text-xs font-bold px-2.5 py-1 rounded-lg"
-                    style={{ background: '#EDE6DF', color: '#E4572E' }}
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-display text-2xl font-bold" style={{ color: '#1F2A44' }}>{s.title}</h3>
-                </div>
-
-                <p className="text-base leading-relaxed mb-6" style={{ color: '#4A2C2A' }}>
-                  {s.description}
-                </p>
-
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#A8A29E' }}>Key features</p>
-                  <ul className="space-y-2">
-                    {s.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
-                        <span className="mt-1 flex-shrink-0" style={{ color: '#E4572E' }}>
-                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                            <circle cx="6" cy="6" r="6" fill="#E4572E" fillOpacity="0.15" />
-                            <path d="M3.5 6.5l1.8 1.8L9 4" stroke="#E4572E" strokeWidth="1.4" strokeLinecap="round" />
-                          </svg>
-                        </span>
-                        <span className="text-sm" style={{ color: '#1F2A44' }}>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  to="/prototype"
-                  state={{ screen: s.id }}
-                  className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl text-sm font-semibold transition-transform hover:scale-105"
-                  style={{
-                    background: 'linear-gradient(135deg, #E4572E, #F27A1A)',
-                    color: '#F7F3EF',
-                    boxShadow: '0 4px 16px rgba(228,87,46,0.28)',
-                  }}
-                >
-                  Interact with this screen →
-                </Link>
-              </div>
-            </div>
+              src={`${import.meta.env.BASE_URL}assets/screens/${s.image}.png`}
+              alt={`${s.title} wireframe`}
+            />
           ))}
         </div>
       </div>

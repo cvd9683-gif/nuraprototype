@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Nura — Prototype Link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    width: 8.5in;
+    height: 11in;
+    background: #F7F3EF;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1F2A44;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .blob-1 { width: 520px; height: 520px; background: #F2B705; top: -200px; right: -200px; opacity: 0.22; }
+  .blob-2 { width: 420px; height: 420px; background: #E4572E; bottom: -160px; left: -140px; opacity: 0.18; }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    width: 8.5in;
+    height: 11in;
+    padding: 1in;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 6.5in;
+  }
+
+  .orchid {
+    display: block;
+    margin: 0 0 28px 0;
+  }
+
+  .wordmark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: #1F2A44;
+    margin: 0 0 12px 0;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #E4572E;
+    font-weight: 700;
+    margin: 0 0 24px 0;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1.08;
+    color: #1F2A44;
+    letter-spacing: -0.01em;
+    max-width: 6in;
+    margin: 0 0 56px 0;
+    text-align: center;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: #E4572E;
+  }
+
+  .cta-card {
+    background: #1F2A44;
+    border-radius: 22px;
+    padding: 36px 40px;
+    width: 100%;
+    max-width: 5.5in;
+    box-shadow: 0 22px 48px rgba(31, 42, 68, 0.20);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(228,87,46,0.55), transparent 70%);
+  }
+  .cta-label {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #F2B705;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #F7F3EF;
+    margin-bottom: 18px;
+  }
+  .cta-link {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #F7F3EF;
+    text-decoration: none;
+    background: rgba(247, 243, 239, 0.08);
+    border: 1px solid rgba(247, 243, 239, 0.28);
+    padding: 14px 24px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .cta-link span { color: #F2B705; margin-right: 8px; }
+</style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="page">
+   <div class="stack">
+    <svg class="orchid" width="64" height="64" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="10" fill="#F2B705" />
+      <ellipse cx="50" cy="28" rx="10" ry="18" fill="#E4572E" opacity="0.9" />
+      <ellipse cx="50" cy="72" rx="10" ry="18" fill="#E4572E" opacity="0.9" />
+      <ellipse cx="28" cy="50" rx="18" ry="10" fill="#F27A1A" opacity="0.85" />
+      <ellipse cx="72" cy="50" rx="18" ry="10" fill="#F27A1A" opacity="0.85" />
+      <ellipse cx="31" cy="31" rx="11" ry="16" transform="rotate(-45 31 31)" fill="#4A2C2A" opacity="0.7" />
+      <ellipse cx="69" cy="31" rx="11" ry="16" transform="rotate(45 69 31)" fill="#4A2C2A" opacity="0.7" />
+      <ellipse cx="31" cy="69" rx="11" ry="16" transform="rotate(45 31 69)" fill="#4A2C2A" opacity="0.7" />
+      <ellipse cx="69" cy="69" rx="11" ry="16" transform="rotate(-45 69 69)" fill="#4A2C2A" opacity="0.7" />
+      <circle cx="50" cy="50" r="5" fill="#1F2A44" />
+      <circle cx="50" cy="50" r="2.5" fill="#F2B705" />
+    </svg>
+
+    <div class="wordmark">Nura</div>
+    <div class="hero-tag">AI Women's Health Companion</div>
+
+    <h1>A calm, private space to <em>understand your body.</em></h1>
+
+    <div class="cta-card">
+      <div class="cta-label">View the Prototype</div>
+      <div class="cta-title">Live on GitHub Pages</div>
+      <a class="cta-link" href="https://cvd9683-gif.github.io/nuraprototype/">
+        <span>↗</span>cvd9683-gif.github.io/nuraprototype
+      </a>
+    </div>
+   </div>
+  </div>
+</body>
+</html>

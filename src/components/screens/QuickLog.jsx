@@ -1,6 +1,12 @@
 import { useState } from 'react'
-import BottomNav from '../BottomNav'
+import BottomNav, { SectionTabs } from '../BottomNav'
 import { moods, symptomOptions } from '../../data/mockData'
+
+const TRACK_TABS = [
+  { id: 'quick-log', label: 'Quick Log' },
+  { id: 'detailed', label: 'Full' },
+  { id: 'symptom-history', label: 'History' },
+]
 
 export default function QuickLog({ onNavigate }) {
   const [selectedMood, setSelectedMood] = useState(null)
@@ -18,7 +24,7 @@ export default function QuickLog({ onNavigate }) {
   const handleLog = () => {
     setLogged(true)
     setTimeout(() => {
-      onNavigate('home')
+      onNavigate('insights')
     }, 1400)
   }
 
@@ -55,6 +61,8 @@ export default function QuickLog({ onNavigate }) {
           <p className="text-xs" style={{ color: '#A8A29E' }}>Day 14 · Ovulatory Phase</p>
         </div>
       </div>
+
+      <SectionTabs tabs={TRACK_TABS} current="quick-log" onNavigate={onNavigate} />
 
       <div className="flex-1 overflow-y-auto phone-scroll px-5 py-4 space-y-5">
 

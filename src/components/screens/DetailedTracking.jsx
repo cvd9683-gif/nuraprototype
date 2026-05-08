@@ -1,6 +1,12 @@
 import { useState } from 'react'
-import BottomNav from '../BottomNav'
+import BottomNav, { SectionTabs } from '../BottomNav'
 import { calendarDays } from '../../data/mockData'
+
+const TRACK_TABS = [
+  { id: 'quick-log', label: 'Quick Log' },
+  { id: 'detailed', label: 'Full' },
+  { id: 'symptom-history', label: 'History' },
+]
 
 const TABS = ['Cycle', 'Symptoms', 'Sleep', 'Mood']
 
@@ -63,6 +69,8 @@ export default function DetailedTracking({ onNavigate }) {
           ))}
         </div>
       </div>
+
+      <SectionTabs tabs={TRACK_TABS} current="detailed" onNavigate={onNavigate} />
 
       <div className="flex-1 overflow-y-auto phone-scroll px-5 py-4 space-y-4">
 

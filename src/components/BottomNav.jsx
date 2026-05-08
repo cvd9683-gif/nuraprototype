@@ -1,7 +1,27 @@
+// Bottom nav — 4 sections, section-aware active state
+const SECTIONS = {
+  home: 'dashboard',
+  'quick-log': 'track',
+  detailed: 'track',
+  'symptom-history': 'track',
+  insights: 'insights',
+  chat: 'insights',
+  appointment: 'doctor',
+  'post-visit': 'doctor',
+}
+
+// Default landing screen when a tab is tapped
+const TAB_DEFAULTS = {
+  dashboard: 'home',
+  track: 'quick-log',
+  insights: 'insights',
+  doctor: 'appointment',
+}
+
 const tabs = [
   {
-    id: 'home',
-    label: 'Home',
+    id: 'dashboard',
+    label: 'Dashboard',
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? '#E4572E' : '#A8A29E'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
@@ -10,12 +30,12 @@ const tabs = [
     ),
   },
   {
-    id: 'quick-log',
+    id: 'track',
     label: 'Track',
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? '#E4572E' : '#A8A29E'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 5v14M5 12h14" />
         <circle cx="12" cy="12" r="9" />
+        <path d="M12 5v14M5 12h14" />
       </svg>
     ),
   },
@@ -29,8 +49,8 @@ const tabs = [
     ),
   },
   {
-    id: 'appointment',
-    label: 'Prep',
+    id: 'doctor',
+    label: 'Doctor',
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={active ? '#E4572E' : '#A8A29E'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -43,19 +63,20 @@ const tabs = [
 ]
 
 export default function BottomNav({ current, onNavigate }) {
+  const activeTab = SECTIONS[current] || 'dashboard'
   return (
     <div
-      className="flex-shrink-0 bg-cream border-t border-beige flex items-center justify-around px-2 pb-2 pt-2"
-      style={{ height: 64 }}
+      className="flex-shrink-0 flex items-center justify-around px-2 pb-2 pt-2"
+      style={{ height: 64, background: '#F7F3EF', borderTop: '1px solid #EDE6DF' }}
     >
       {tabs.map((tab) => {
-        const active = current === tab.id
+        const active = activeTab === tab.id
         return (
           <button
             key={tab.id}
-            onClick={() => onNavigate(tab.id)}
+            onClick={() => onNavigate(TAB_DEFAULTS[tab.id])}
             className="flex flex-col items-center gap-0.5 flex-1 py-1 transition-opacity"
-            style={{ opacity: active ? 1 : 0.7 }}
+            style={{ opacity: active ? 1 : 0.75 }}
           >
             {tab.icon(active)}
             <span
@@ -64,6 +85,34 @@ export default function BottomNav({ current, onNavigate }) {
             >
               {tab.label}
             </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+// Sub-nav for Track / Insights / Doctor — shown at top of each section
+export function SectionTabs({ tabs, current, onNavigate }) {
+  return (
+    <div
+      className="flex-shrink-0 flex gap-2 px-4 py-3"
+      style={{ background: '#F7F3EF', borderBottom: '1px solid #EDE6DF' }}
+    >
+      {tabs.map((t) => {
+        const active = current === t.id
+        return (
+          <button
+            key={t.id}
+            onClick={() => onNavigate(t.id)}
+            className="flex-1 py-2 rounded-lg text-xs font-semibold transition-all"
+            style={{
+              background: active ? '#E4572E' : 'transparent',
+              color: active ? '#F7F3EF' : '#6b5e50',
+              border: active ? 'none' : '1px solid #EDE6DF',
+            }}
+          >
+            {t.label}
           </button>
         )
       })}

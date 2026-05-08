@@ -117,3 +117,55 @@ export const calendarDays = Array.from({ length: 30 }, (_, i) => {
   const isToday = day === 19
   return { day, hasFlow, hasSymptom, isToday }
 })
+
+// Symptom Detail / History — cramps across 3 cycles
+export const symptomHistory = {
+  symptom: 'Cramps',
+  occurrences: 12,
+  window: 'past 3 cycles',
+  summary: "Cramps cluster reliably in the first 3 days of each cycle. Intensity has held steady (avg 6/10); duration trending slightly shorter.",
+  cycles: [
+    { label: 'Current cycle', days: [1, 2, 3, 14], intensities: [7, 6, 4, 3] },
+    { label: 'Last cycle', days: [1, 2, 3, 4], intensities: [8, 7, 5, 3] },
+    { label: 'Two cycles ago', days: [1, 2, 3, 5], intensities: [7, 7, 6, 4] },
+  ],
+  triggers: [
+    { label: 'Low sleep (<7h) the night before', correlation: 72 },
+    { label: 'High caffeine day', correlation: 45 },
+    { label: 'Skipped meals', correlation: 38 },
+  ],
+}
+
+// Chat with Nura — short sample thread
+export const chatMessages = [
+  { from: 'nura', text: "Hi Sofia — I noticed your cramps cluster in the first 3 days of each cycle. Want to explore why?" },
+  { from: 'user', text: "Yeah. Is there anything that makes them worse?" },
+  { from: 'nura', text: "Looking at your logs, low-sleep nights (under 7 hours) are followed by more intense cramps 72% of the time. Caffeine shows a weaker link." },
+  { from: 'user', text: "Could I bring this to my doctor?" },
+  { from: 'nura', text: "Yes — I can add it to your pre-visit summary along with the pattern data and 4 draft questions. Want me to?" },
+]
+export const chatSuggestions = [
+  'Add to pre-visit summary',
+  'Explain this in plain terms',
+  'Show the data',
+]
+
+// Post-Visit Breakdown — last visit's notes
+export const postVisit = {
+  doctor: 'Dr. Emily Chen',
+  date: 'Apr 15',
+  specialty: 'OB/GYN',
+  rawNotes: "Pt reports dysmenorrhea w/ consistent onset d1-3. NSAID prn. R/o endometriosis if progressive. Consider TVUS if sx worsen. Continue tracking 2 cycles. F/u 8wk.",
+  plainTerms: [
+    { term: 'Dysmenorrhea', plain: 'Painful periods — the medical word for cramps that interfere with daily life.' },
+    { term: 'NSAID prn', plain: 'Take an over-the-counter anti-inflammatory (like ibuprofen) as needed when cramps start.' },
+    { term: 'R/o endometriosis', plain: '"Rule out" endometriosis — Dr. Chen wants to keep an eye on whether cramps worsen, since that can be a sign.' },
+    { term: 'TVUS', plain: 'Transvaginal ultrasound — a scan that can check for endometriosis or fibroids.' },
+    { term: 'F/u 8wk', plain: 'Follow-up appointment in 8 weeks.' },
+  ],
+  followUps: [
+    { id: 1, label: 'Log cramp intensity each day for next 2 cycles', done: false },
+    { id: 2, label: 'Try NSAID at first sign of cramping', done: false },
+    { id: 3, label: 'Schedule follow-up for June 10', done: true },
+  ],
+}

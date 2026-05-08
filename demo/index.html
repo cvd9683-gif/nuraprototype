@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nura — Clickable Prototype</title>
+<meta name="description" content="Nura — an AI-assisted women's health companion. Clickable prototype + project context." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --coral:   #E4572E;
+    --orange:  #F27A1A;
+    --yellow:  #F2B705;
+    --navy:    #1F2A44;
+    --brown:   #4A2C2A;
+    --cream:   #F7F3EF;
+    --beige:   #EDE6DF;
+    --gray:    #A8A29E;
+    --muted:   #6B5E50;
+    --off:     #FFFBF5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .wrap-narrow { max-width: 860px; margin: 0 auto; padding: 0 40px; }
+
+  /* ========== TOP NAV ========== */
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247,243,239,0.88);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--beige);
+    padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  nav.top .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px;
+    color: var(--coral); letter-spacing: 0.02em;
+  }
+  nav.top .brand svg { width: 26px; height: 26px; }
+  nav.top ul { display: flex; gap: 24px; list-style: none; }
+  nav.top a { color: var(--muted); transition: color 0.2s; font-weight: 500; }
+  nav.top a:hover { color: var(--coral); }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(150deg, #E4572E 0%, #F27A1A 50%, #F2B705 100%);
+    color: var(--cream);
+    padding: 120px 0 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero .petal { position: absolute; pointer-events: none; z-index: 1; }
+  .hero .content { position: relative; z-index: 2; }
+  .hero .tag-line {
+    font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(247,243,239,0.85); margin-bottom: 32px; font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(48px, 7vw, 108px); line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+  .hero h1 em { font-weight: 400; font-style: italic; }
+  .hero p.lede {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: clamp(18px, 2vw, 24px); line-height: 1.5;
+    color: rgba(247,243,239,0.9);
+    margin-top: 26px; max-width: 720px;
+  }
+  .hero p.lede em { font-style: italic; }
+  .hero .meta {
+    margin-top: 48px; display: flex; gap: 56px; flex-wrap: wrap;
+    font-size: 13px; color: rgba(247,243,239,0.78);
+  }
+  .hero .meta b {
+    display: block; color: var(--cream);
+    font-weight: 600; margin-bottom: 4px; font-size: 13px;
+  }
+
+  /* ========== SECTIONS ========== */
+  section.section {
+    padding: 112px 0;
+    border-bottom: 1px solid var(--beige);
+    position: relative;
+  }
+  section.section:last-of-type { border-bottom: none; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--coral); margin-bottom: 20px; font-weight: 600;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05;
+    letter-spacing: -0.025em; color: var(--navy);
+    margin-bottom: 18px;
+  }
+  h2.section-title em { font-weight: 400; font-style: italic; color: var(--coral); }
+  .sub { font-size: 18px; color: var(--muted); line-height: 1.6; max-width: 680px; }
+
+  /* ========== PROTOTYPE WRAP ========== */
+  .proto-wrap {
+    margin-top: 64px;
+    display: grid; grid-template-columns: 1.1fr minmax(340px, 420px);
+    gap: 72px; align-items: start;
+  }
+  .proto-copy h4 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 22px; color: var(--navy); margin-bottom: 14px;
+  }
+  .proto-copy p { font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+  .proto-copy ul { list-style: none; margin-top: 20px; }
+  .proto-copy ul li {
+    padding: 14px 0 14px 24px;
+    border-top: 1px solid var(--beige);
+    font-size: 14px; color: var(--navy); line-height: 1.55;
+    position: relative;
+  }
+  .proto-copy ul li:last-child { border-bottom: 1px solid var(--beige); }
+  .proto-copy ul li::before {
+    content: ''; position: absolute; left: 4px; top: 22px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--coral);
+  }
+  .proto-copy ul li b {
+    font-family: 'Fraunces', serif; font-weight: 700; color: var(--navy);
+  }
+
+  /* ----- STAGE (fixed-aspect phone with image-based screens) ----- */
+  .stage {
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    min-width: 0; position: sticky; top: 96px;
+  }
+  .phone {
+    position: relative;
+    width: 100%; max-width: 400px;
+    aspect-ratio: 870 / 1720;
+    background: var(--off);
+    border-radius: 32px;
+    box-shadow:
+      0 44px 100px -10px rgba(31,42,68,0.26),
+      0 16px 34px -8px rgba(31,42,68,0.16);
+    overflow: hidden; margin: 0 auto;
+    user-select: none;
+  }
+  .screen {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 280ms cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+  }
+  .screen.active { opacity: 1; pointer-events: auto; }
+  .screen img {
+    /* image aspect matches frame (870/1720) — no stretch, no reflow */
+    width: 100%; height: 100%;
+    display: block;
+    user-select: none; -webkit-user-drag: none;
+  }
+
+  .spot {
+    position: absolute;
+    background: transparent; border: none;
+    cursor: pointer; border-radius: 14px;
+    transition: background .18s;
+  }
+  .spot:hover { background: rgba(228, 87, 46, 0.10); }
+  .spot:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  /* coral pulse dot centered on hotspot */
+  .spot::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--coral);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 0 rgba(228,87,46,0.55);
+    animation: pulse 1.6s cubic-bezier(.4,0,.2,1) infinite;
+    pointer-events: none;
+  }
+  .spot:hover::after { animation-duration: 0.9s; }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0  rgba(228,87,46,0.60); transform: translate(-50%,-50%) scale(1); }
+    70%  { box-shadow: 0 0 0 16px rgba(228,87,46,0);   transform: translate(-50%,-50%) scale(1.15); }
+    100% { box-shadow: 0 0 0 0  rgba(228,87,46,0);     transform: translate(-50%,-50%) scale(1); }
+  }
+
+  /* ----- STAGE CONTROLS ----- */
+  .stage-ctrl {
+    display: flex; align-items: center; gap: 14px;
+    width: min(400px, 100%); justify-content: space-between;
+  }
+  .nav-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--off); border: 1px solid var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--navy);
+    transition: background .18s, border-color .18s, color .18s, transform .1s;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: var(--cream); border-color: var(--coral); color: var(--coral);
+  }
+  .nav-btn:active:not(:disabled) { transform: scale(0.95); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nav-btn svg { width: 16px; height: 16px; }
+
+  .stage-label { text-align: center; flex: 1; }
+  .stage-label .name {
+    display: block;
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 16px; color: var(--navy); letter-spacing: -0.01em;
+  }
+  .stage-label .idx {
+    display: block; margin-top: 2px;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 700; color: var(--muted);
+  }
+
+  .stage-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    width: min(400px, 100%); gap: 16px;
+  }
+  .hint { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.4; flex: 1; }
+  .reset {
+    background: transparent; border: none; color: var(--muted);
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; padding: 6px 2px; transition: color .18s;
+  }
+  .reset:hover { color: var(--coral); }
+
+  /* ========== CONCEPT (2-col bullet list) ========== */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px; }
+  .bullet {
+    padding: 20px 0; border-top: 1px solid var(--beige);
+    display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 18px; align-items: start;
+  }
+  .bullet:last-child { border-bottom: 1px solid var(--beige); }
+  .bullet .k {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 14px; color: var(--coral); padding-top: 2px;
+  }
+  .bullet h4 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 18px; color: var(--navy); margin-bottom: 4px;
+  }
+  .bullet p { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ========== FLOW GRID ========== */
+  .screens-grid {
+    margin-top: 56px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px;
+  }
+  .scr-cell { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .scr-cell .frame {
+    width: 100%; background: var(--off);
+    border-radius: 22px; overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: 0 18px 36px -10px rgba(31,42,68,0.18),
+                0 8px 14px -6px rgba(31,42,68,0.10);
+    transition: transform .22s ease, box-shadow .22s ease;
+    position: relative; aspect-ratio: 870 / 1720;
+  }
+  .scr-cell .frame:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 48px -10px rgba(31,42,68,0.24),
+                0 12px 18px -6px rgba(31,42,68,0.14);
+  }
+  .scr-cell .frame img { width: 100%; height: 100%; display: block; }
+  .scr-cell .cap {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px;
+    color: var(--navy); letter-spacing: -0.01em; text-align: center;
+  }
+  .scr-cell .desc {
+    font-size: 13px; color: var(--muted); text-align: center; line-height: 1.5;
+    max-width: 180px;
+  }
+  .scr-cell .num {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 12px; color: var(--coral); letter-spacing: 0.02em;
+    margin-bottom: -8px;
+  }
+
+  /* ========== ROLE OF AI ========== */
+  .ai-grid {
+    margin-top: 56px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .ai-card {
+    background: #fffbf5; border: 1px solid var(--beige);
+    border-radius: 18px; padding: 28px;
+    display: flex; flex-direction: column; gap: 10px;
+    border-left-width: 4px; border-left-style: solid;
+  }
+  .ai-card.a { border-left-color: var(--coral); }
+  .ai-card.b { border-left-color: var(--orange); }
+  .ai-card.c { border-left-color: var(--yellow); }
+  .ai-card.d { border-left-color: var(--brown); }
+  .ai-card .n {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 13px; color: var(--coral);
+  }
+  .ai-card h4 {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px;
+    color: var(--navy); letter-spacing: -0.01em;
+  }
+  .ai-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* ========== ETHICS ========== */
+  .ethics-body {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: 22px; line-height: 1.6; letter-spacing: -0.005em;
+    color: var(--navy); margin-top: 24px;
+  }
+  .ethics-body em { font-style: italic; color: var(--coral); font-weight: 600; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 44px 0 60px; text-align: center;
+    font-size: 13px; color: var(--gray); letter-spacing: 0.08em;
+  }
+  footer .sig { font-family: 'Fraunces', serif; color: var(--muted); }
+  footer a {
+    color: var(--muted); margin-left: 18px;
+    font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 700; transition: color .18s;
+  }
+  footer a:hover { color: var(--coral); }
+
+  /* ========== LIGHTBOX ========== */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(31,42,68,0.92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 1000; display: none;
+    align-items: center; justify-content: center;
+    padding: 40px;
+    opacity: 0; transition: opacity 0.25s ease;
+  }
+  .lightbox.open { display: flex; opacity: 1; }
+  .lightbox img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    border-radius: 12px; display: block;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    transform: scale(0.96);
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .lightbox.open img { transform: scale(1); }
+  .lightbox .close {
+    position: absolute; top: 20px; right: 20px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--cream); color: var(--navy);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 300;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .lightbox .close:hover { transform: scale(1.08); background: var(--coral); color: var(--cream); }
+  .lightbox .caption {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    color: rgba(247,243,239,0.75);
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-family: 'Inter', sans-serif; font-weight: 500;
+  }
+
+  /* ========== FADE-IN ========== */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-in.in { opacity: 1; transform: none; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1040px) {
+    .proto-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .stage { position: static; }
+    .screens-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .ai-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .wrap, .wrap-narrow { padding: 0 24px; }
+    nav.top { padding: 14px 24px; }
+    nav.top ul { display: none; }
+    .hero { padding: 72px 0 64px; }
+    section.section { padding: 72px 0; }
+    .two-col { grid-template-columns: 1fr; gap: 28px; }
+    .hero .meta { gap: 32px; }
+  }
+  @media (max-width: 560px) {
+    .screens-grid { grid-template-columns: repeat(2, 1fr); }
+    .ai-grid { grid-template-columns: 1fr; }
+    .stage-foot { flex-direction: column; gap: 8px; }
+    .hint { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="top">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 54 54">
+      <g fill="#E4572E">
+        <ellipse cx="27" cy="18" rx="9" ry="13"/>
+        <ellipse cx="15" cy="28" rx="9" ry="13" transform="rotate(-40 15 28)"/>
+        <ellipse cx="39" cy="28" rx="9" ry="13" transform="rotate(40 39 28)"/>
+        <ellipse cx="27" cy="38" rx="8" ry="10"/>
+        <circle cx="27" cy="27" r="4" fill="#F2B705"/>
+      </g>
+    </svg>
+    <span>nura · prototype</span>
+  </a>
+  <ul>
+    <li><a href="#prototype">Prototype</a></li>
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#flow">Flow</a></li>
+    <li><a href="#role-of-ai">Role of AI</a></li>
+    <li><a href="#ethics">Ethics</a></li>
+    <li><a href="./Nura-CaseStudy-Deck.pdf" target="_blank" rel="noopener">Case Study PDF ↗</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <svg class="petal" style="top:-10%; right:-8%; width:45%; opacity:0.14;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#4A2C2A" transform="rotate(22 100 170)"/></svg>
+  <svg class="petal" style="top:-6%; right:12%; width:30%; opacity:0.10;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#4A2C2A" transform="rotate(-12 100 170)"/></svg>
+  <svg class="petal" style="bottom:-14%; left:-8%; width:36%; opacity:0.10;" viewBox="0 0 200 340"><ellipse cx="100" cy="170" rx="80" ry="158" fill="#4A2C2A" transform="rotate(-40 100 170)"/></svg>
+  <svg class="petal" style="bottom:8%; left:28%; width:16%; opacity:0.14;" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#F2B705"/></svg>
+
+  <div class="wrap content">
+    <div class="tag-line">Clickable Prototype · AI + Women's Health · 2026</div>
+    <h1>Nura.<br/><em>A health companion, designed with AI.</em></h1>
+    <p class="lede">An AI-assisted mobile product that helps women track symptoms and cycle, recognize patterns, and walk into their next appointment prepared — <em>without</em> the app diagnosing them.</p>
+    <div class="meta">
+      <span><b>Designer</b>Cathy Doss</span>
+      <span><b>Role</b>UX / Product</span>
+      <span><b>Tools</b>Claude · Figma AI</span>
+      <span><b>Product</b>Nura — Women's Health</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROTOTYPE ============ -->
+<section class="section" id="prototype">
+  <div class="wrap">
+    <div class="eyebrow fade-in">01 · The Prototype</div>
+    <h2 class="section-title fade-in">Click through <em>the flow.</em></h2>
+    <p class="sub fade-in">Each screen is a designed frame. Tap the highlighted area to advance to the next screen — or use the arrows beneath the phone.</p>
+
+    <div class="proto-wrap">
+      <div class="proto-copy fade-in">
+        <h4>A presentation of the Nura prototype.</h4>
+        <p>The prototype on the right is the centerpiece of this page. Each screen is a fixed designed frame; one tap on the highlighted area advances the flow. Use it to walk through the core product loop — from a quiet daily log to a summary a provider can scan in thirty seconds.</p>
+        <ul>
+          <li><b>Linear.</b> One clear next step per screen, no branching.</li>
+          <li><b>Editable output.</b> The AI-drafted brief is always a draft until the user sends it.</li>
+          <li><b>Mock data only.</b> No real user data flowed through any tool during design.</li>
+          <li><b>Deck available.</b> The full UX case study ships alongside this page as a PDF.</li>
+        </ul>
+      </div>
+
+      <div class="stage fade-in">
+        <div class="phone" id="phone" role="application" aria-label="Nura clickable prototype">
+          <!-- screens rendered by JS -->
+        </div>
+
+        <div class="stage-ctrl">
+          <button class="nav-btn" id="prev-btn" aria-label="Previous screen" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="stage-label">
+            <span class="name" id="stage-name">Welcome</span>
+            <span class="idx"  id="stage-idx">1 / 6</span>
+          </div>
+          <button class="nav-btn" id="next-btn" aria-label="Next screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="stage-foot">
+          <span class="hint" id="hint">Tap the highlighted area to continue.</span>
+          <button class="reset" id="reset-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCEPT ============ -->
+<section class="section" id="concept">
+  <div class="wrap">
+    <div class="eyebrow fade-in">02 · Concept</div>
+    <h2 class="section-title fade-in">What Nura <em>is — and isn't.</em></h2>
+    <p class="sub fade-in">The product sits in the handoff between the user and her provider: organize the data, surface the patterns, prepare for the visit, explain what happened after.</p>
+
+    <div class="two-col">
+      <div class="fade-in">
+        <div class="bullet"><div class="k">Problem</div><div><h4>Fragmented inputs.</h4><p>Cycles, symptoms, moods, and notes live in separate apps — or just memory. Short appointments can't surface months of context.</p></div></div>
+        <div class="bullet"><div class="k">Users</div><div><h4>Women tracking to advocate.</h4><p>Tracking to be heard, not to self-diagnose. Walking in prepared; walking out understood.</p></div></div>
+        <div class="bullet"><div class="k">Scope</div><div><h4>Pre- and post-visit layer.</h4><p>A tool a user can bring to any provider — no clinic switch, no insurer integration required.</p></div></div>
+      </div>
+      <div class="fade-in">
+        <div class="bullet"><div class="k">Solution</div><div><h4>Organize, understand, communicate.</h4><p>Track → surface patterns → draft a brief → share → explain the result. One loop, one place.</p></div></div>
+        <div class="bullet"><div class="k">Role of AI</div><div><h4>Supporting — never diagnosing.</h4><p>AI summarizes, correlates, and translates jargon. It does not infer conditions or recommend treatment.</p></div></div>
+        <div class="bullet"><div class="k">Not for</div><div><h4>Symptom-checking. Crisis care.</h4><p>Nura is not a diagnostic tool and not an emergency service. Serious symptoms route to a clinician.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="eyebrow fade-in">03 · Main Flow</div>
+    <h2 class="section-title fade-in">From daily logs to <em>the exam room.</em></h2>
+    <p class="sub fade-in">Five core screens. Tap any thumbnail to enlarge.</p>
+
+    <div class="screens-grid">
+      <div class="scr-cell fade-in">
+        <div class="num">01</div>
+        <div class="frame" data-src="./assets/screens/home.png" data-caption="Home — daily dashboard">
+          <img src="./assets/screens/home.png" alt="Home screen"/>
+        </div>
+        <div class="cap">Home</div>
+        <p class="desc">Daily dashboard + gentle insight nudge.</p>
+      </div>
+      <div class="scr-cell fade-in">
+        <div class="num">02</div>
+        <div class="frame" data-src="./assets/screens/quick-log.png" data-caption="Quick Log — mood, energy, symptoms">
+          <img src="./assets/screens/quick-log.png" alt="Quick Log screen"/>
+        </div>
+        <div class="cap">Quick Log</div>
+        <p class="desc">Mood, energy, symptoms — in under a minute.</p>
+      </div>
+      <div class="scr-cell fade-in">
+        <div class="num">03</div>
+        <div class="frame" data-src="./assets/screens/insights.png" data-caption="Insights — patterns over time">
+          <img src="./assets/screens/insights.png" alt="Insights screen"/>
+        </div>
+        <div class="cap">Insights</div>
+        <p class="desc">AI-surfaced patterns across cycle and symptoms.</p>
+      </div>
+      <div class="scr-cell fade-in">
+        <div class="num">04</div>
+        <div class="frame" data-src="./assets/screens/appointment.png" data-caption="Pre-Appointment — AI-drafted brief">
+          <img src="./assets/screens/appointment.png" alt="Pre-Appointment screen"/>
+        </div>
+        <div class="cap">Pre-Appointment</div>
+        <p class="desc">AI-drafted brief, fully editable.</p>
+      </div>
+      <div class="scr-cell fade-in">
+        <div class="num">05</div>
+        <div class="frame" data-src="./assets/screens/share.png" data-caption="Share — hand off to provider">
+          <img src="./assets/screens/share.png" alt="Share screen"/>
+        </div>
+        <div class="cap">Share</div>
+        <p class="desc">Hand off by link, PDF, email, or portal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLE OF AI ============ -->
+<section class="section" id="role-of-ai">
+  <div class="wrap">
+    <div class="eyebrow fade-in">04 · Role of AI</div>
+    <h2 class="section-title fade-in">AI <em>supports</em>, it does not diagnose.</h2>
+    <p class="sub fade-in">Scoped tightly to four jobs. Diagnosis, treatment, and medical advice are explicitly out of scope.</p>
+
+    <div class="ai-grid">
+      <div class="ai-card a fade-in">
+        <div class="n">i.</div>
+        <h4>Recognize patterns</h4>
+        <p>Correlates symptoms, mood, and cycle data to surface connections the user wouldn't catch in isolation.</p>
+      </div>
+      <div class="ai-card b fade-in">
+        <div class="n">ii.</div>
+        <h4>Summarize before visits</h4>
+        <p>Drafts a 30–90 day brief the user can hand to any provider, editable before it's sent.</p>
+      </div>
+      <div class="ai-card c fade-in">
+        <div class="n">iii.</div>
+        <h4>Explain after visits</h4>
+        <p>Translates diagnoses, new medications, and instructions into plain language the user can revisit later.</p>
+      </div>
+      <div class="ai-card d fade-in">
+        <div class="n">iv.</div>
+        <h4>Never diagnoses</h4>
+        <p>No condition inference. No treatment advice. Every AI output is clearly labeled as a draft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETHICS ============ -->
+<section class="section" id="ethics">
+  <div class="wrap-narrow">
+    <div class="eyebrow fade-in">05 · Ethics &amp; Health Data</div>
+    <h2 class="section-title fade-in">Built <em>for</em> health data, not against it.</h2>
+    <p class="ethics-body fade-in">Menstrual, reproductive, and symptom data are among the most sensitive inputs a user can share. Nura treats them that way. The prototype was designed entirely on <em>mock data</em> — no real user inputs were ever submitted to any AI tool. Reproductive data is handled as the highest-sensitivity class: <em>local-first storage, explicit share actions, no background sync.</em> Every AI-generated summary is labeled as a draft and stays fully editable before it's shared with a provider. The product never infers conditions, recommends treatment, or outsources the final call on medical language to the model. The goal of AI in this product is to keep the <em>user</em> — not the model, and not the app — accountable for what ends up in front of her doctor.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="sig">Nura · Clickable Prototype · Cathy Doss · 2026</div>
+  <div style="margin-top: 10px;">
+    <a href="./Nura-CaseStudy-Deck.pdf" target="_blank" rel="noopener">Case Study PDF ↗</a>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+  <button class="close" id="lightbox-close" aria-label="Close">×</button>
+  <img src="" alt="" id="lightbox-img"/>
+  <div class="caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+  /* ============ CLICKABLE PROTOTYPE (image-based, fixed frames) ============ */
+  const SCREENS = [
+    { id:'welcome',     name:'Welcome',         src:'./assets/screens/welcome.png',
+      spot:{ x:10, y:80, w:80, h:8,  label:'Begin your journey' } },
+    { id:'home',        name:'Home',            src:'./assets/screens/home.png',
+      spot:{ x:6,  y:33, w:22, h:5,  label:'Log now' } },
+    { id:'quick-log',   name:'Quick Log',       src:'./assets/screens/quick-log.png',
+      spot:{ x:10, y:82, w:80, h:6,  label:'Add more detail' } },
+    { id:'insights',    name:'Insights',        src:'./assets/screens/insights.png',
+      spot:{ x:74, y:93, w:22, h:6,  label:'Prep' } },
+    { id:'appointment', name:'Pre-Appointment', src:'./assets/screens/appointment.png',
+      spot:{ x:10, y:87, w:80, h:7,  label:'Share brief' } },
+    { id:'share',       name:'Share',           src:'./assets/screens/share.png',
+      spot:null }
+  ];
+
+  const phone     = document.getElementById('phone');
+  const stageName = document.getElementById('stage-name');
+  const stageIdx  = document.getElementById('stage-idx');
+  const prevBtn   = document.getElementById('prev-btn');
+  const nextBtn   = document.getElementById('next-btn');
+  const resetBtn  = document.getElementById('reset-btn');
+  const hint      = document.getElementById('hint');
+
+  let current = 0;
+
+  // preload all screens
+  SCREENS.forEach(s => { const img = new Image(); img.src = s.src; });
+
+  function buildScreens() {
+    SCREENS.forEach((s, i) => {
+      const el = document.createElement('div');
+      el.className = 'screen' + (i === 0 ? ' active' : '');
+      el.setAttribute('aria-label', s.name);
+      el.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+
+      const img = document.createElement('img');
+      img.src = s.src; img.alt = s.name; img.draggable = false;
+      el.appendChild(img);
+
+      if (s.spot) {
+        const btn = document.createElement('button');
+        btn.className = 'spot';
+        btn.style.left   = s.spot.x + '%';
+        btn.style.top    = s.spot.y + '%';
+        btn.style.width  = s.spot.w + '%';
+        btn.style.height = s.spot.h + '%';
+        btn.setAttribute('aria-label', s.spot.label);
+        btn.addEventListener('click', () => go(i + 1));
+        el.appendChild(btn);
+      }
+      phone.appendChild(el);
+    });
+  }
+
+  function go(i) {
+    if (i < 0 || i >= SCREENS.length) return;
+    const layers = phone.querySelectorAll('.screen');
+    layers.forEach((el, idx) => {
+      const active = idx === i;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    current = i;
+    sync();
+  }
+
+  function sync() {
+    const s = SCREENS[current];
+    stageName.textContent = s.name;
+    stageIdx.textContent  = `${current + 1} / ${SCREENS.length}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === SCREENS.length - 1;
+    hint.textContent = s.spot
+      ? 'Tap the highlighted area to continue.'
+      : 'End of flow — hit Reset to try it again.';
+  }
+
+  prevBtn.addEventListener('click',  () => go(current - 1));
+  nextBtn.addEventListener('click',  () => go(current + 1));
+  resetBtn.addEventListener('click', () => go(0));
+
+  buildScreens();
+  sync();
+
+  /* ============ LIGHTBOX ============ */
+  const lb    = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-caption');
+  const lbClose = document.getElementById('lightbox-close');
+
+  function openLightbox(src, caption) {
+    lbImg.src = src;
+    lbImg.alt = caption || '';
+    lbCap.textContent = caption || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(() => { lbImg.src = ''; }, 300);
+  }
+  document.querySelectorAll('[data-src]').forEach(el => {
+    el.addEventListener('click', () => {
+      openLightbox(el.dataset.src, el.dataset.caption || '');
+    });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+  });
+
+  /* ============ FADE-IN ============ */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('.fade-in:not(.in)').forEach(el => el.classList.add('in'));
+  }, 900);
+</script>
+
+</body>
+</html>

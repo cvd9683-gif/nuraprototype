@@ -1,5 +1,10 @@
-import BottomNav from '../BottomNav'
+import BottomNav, { SectionTabs } from '../BottomNav'
 import { energyTrend, symptomFrequency, aiInsights } from '../../data/mockData'
+
+const INSIGHT_TABS = [
+  { id: 'insights', label: 'AI Insight' },
+  { id: 'chat', label: 'Ask Nura' },
+]
 
 function EnergyChart({ data }) {
   const w = 295
@@ -100,6 +105,8 @@ export default function Insights({ onNavigate }) {
         </div>
       </div>
 
+      <SectionTabs tabs={INSIGHT_TABS} current="insights" onNavigate={onNavigate} />
+
       <div className="flex-1 overflow-y-auto phone-scroll px-4 py-4 space-y-4">
 
         {/* AI insight callout */}
@@ -175,6 +182,25 @@ export default function Insights({ onNavigate }) {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Action row — drives Flow B (Insight → Doctor Summary) and Chat */}
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <button
+            onClick={() => onNavigate('chat')}
+            className="py-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5"
+            style={{ background: '#F7F3EF', color: '#E4572E', border: '1.5px solid #E4572E' }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            Ask Nura
+          </button>
+          <button
+            onClick={() => onNavigate('appointment')}
+            className="py-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5"
+            style={{ background: '#E4572E', color: '#F7F3EF' }}
+          >
+            Share with doctor →
+          </button>
         </div>
 
         <div style={{ height: 8 }} />

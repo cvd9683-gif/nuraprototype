@@ -1,6 +1,11 @@
 import { useState } from 'react'
-import BottomNav from '../BottomNav'
+import BottomNav, { SectionTabs } from '../BottomNav'
 import { appointment, appointmentSummary } from '../../data/mockData'
+
+const DOCTOR_TABS = [
+  { id: 'appointment', label: 'Next Visit' },
+  { id: 'post-visit', label: 'Past Visit' },
+]
 
 export default function PreAppointment({ onNavigate }) {
   const [checkedQuestions, setCheckedQuestions] = useState([])
@@ -48,6 +53,8 @@ export default function PreAppointment({ onNavigate }) {
           </div>
         </div>
       </div>
+
+      <SectionTabs tabs={DOCTOR_TABS} current="appointment" onNavigate={onNavigate} />
 
       <div className="flex-1 overflow-y-auto phone-scroll px-4 py-4 space-y-3">
 
@@ -132,9 +139,8 @@ export default function PreAppointment({ onNavigate }) {
           </p>
         </div>
 
-        {/* Share CTA */}
+        {/* CTAs */}
         <button
-          onClick={() => onNavigate('share')}
           className="w-full py-4 rounded-2xl text-base font-semibold transition-transform active:scale-95"
           style={{
             background: 'linear-gradient(135deg, #E4572E, #F27A1A)',
@@ -142,7 +148,14 @@ export default function PreAppointment({ onNavigate }) {
             boxShadow: '0 6px 20px rgba(228,87,46,0.3)',
           }}
         >
-          Share with {appointment.doctor} →
+          Send to {appointment.doctor} →
+        </button>
+        <button
+          onClick={() => onNavigate('post-visit')}
+          className="w-full py-3 rounded-2xl text-sm font-semibold mt-2"
+          style={{ background: 'transparent', color: '#4A2C2A', border: '1px solid #EDE6DF' }}
+        >
+          Mark visit complete · see post-visit breakdown
         </button>
 
         <div style={{ height: 4 }} />
